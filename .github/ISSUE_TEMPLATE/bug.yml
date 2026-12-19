@@ -1,0 +1,27 @@
+name: 故障反馈
+description: 报告可复现的错误
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: 请勿在公开页面填写订阅、密钥、完整日志、IP 地址或真实节点。安全问题请勿公开披露。
+  - type: input
+    id: version
+    attributes:
+      label: 系统和软件版本
+      placeholder: Windows 11 / 择线 2.1
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 怎样重现问题
+      description: 说明采用的代理模式和操作步骤。请使用虚构数据。
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 期望结果和实际表现
+    validations:
+      required: true
