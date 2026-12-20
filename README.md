@@ -2,6 +2,8 @@
 
 **选定地区，自动测延迟、核验出口，优先使用通过检查的低延迟节点。**
 
+[English guide](README.en.md)　·　[手机扫码打开安卓发布页](docs/android-download.png)　·　[版本记录](CHANGELOG.md)
+
 Windows 和 Android 各自内置 Mihomo。导入自己的订阅即可使用，无需安装 Clash Verge。项目不提供节点、账号或订阅服务。
 
 [Windows 2.1 下载](https://github.com/309000545-byte/zexian/releases/tag/windows-v2.1.0)　·　[Android 1.0 下载](https://github.com/309000545-byte/zexian/releases/tag/android-v1.0.0)　·　[安装与配置支持](SUPPORT.md)　·　[提交问题](https://github.com/309000545-byte/zexian/issues/new/choose)　·　[隐私说明](PRIVACY.md)
