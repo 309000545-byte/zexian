@@ -28,6 +28,7 @@ def main():
     p.add_argument('--abi',default='all',choices=['all']+list(triples))
     p.add_argument('--output',type=Path,default=Path('build/Zexian.apk'))
     p.add_argument('--cache',type=Path,default=Path('deps'))
+    p.add_argument('--offline',action='store_true',help='Use the verified sources bundled in the Android source release.')
     p.add_argument('--key',type=Path,help='Private PKCS12 key. Pass the password through ZX_KEY_PASS.')
     p.add_argument('--alias',default='zexian')
     opt=p.parse_args()
@@ -41,8 +42,9 @@ def main():
     clang=tool(llvm/host/'bin','clang')
     if not (jar.exists() and clang.exists() and (bt/'lib/d8.jar').exists()):raise SystemExit('Install Android platform 36, Build Tools 36.0.0 and NDK r28c.')
     abis=list(triples) if opt.abi=='all' else [opt.abi]
+    if opt.offline and not (opt.cache/'snakeyaml-2.5.jar').is_file():raise SystemExit('Offline build requires snakeyaml-2.5.jar in deps.')
     yaml=fetch('https://repo.maven.apache.org/maven2/org/yaml/snakeyaml/2.5/snakeyaml-2.5.jar',opt.cache,yaml_sha)
-    libs=nativecore.prepare(abis,opt.cache,clang,root/'build'/'native')
+    libs=nativecore.prepare(abis,opt.cache,clang,root/'build'/('offline-native' if opt.offline else 'native'),opt.offline)
     for name,sha in [('geosite','0b8c7c4d9773471991dd65737fdb16f3bf1baf2512c8b764d4c235318f01b7c6'),('geoip','aa4ca144d92cb78fe57d5dec51a18968e09513cbd56e525cb994808ab272eab7')]:
         if hashof(Path('assets')/(name+'.mrs'))!=sha:raise SystemExit('Rule data checksum mismatch')
     dest=opt.output.absolute()

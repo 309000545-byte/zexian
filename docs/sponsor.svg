@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="178" height="34" viewBox="0 0 178 34" role="img" aria-labelledby="title">
+  <title id="title">Sponsor · 赞助说明</title>
+  <rect x=".5" y=".5" width="177" height="33" rx="8" fill="#fff3f8" stroke="#f2bfd4"/>
+  <path d="M20 25 12.2 17.5C6.8 12.2 14.8 5 20 11.8 25.2 5 33.2 12.2 27.8 17.5Z" fill="#c53270"/>
+  <text x="38" y="22" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#82234d">Sponsor</text>
+  <path d="M105 9v16" stroke="#edabc8"/>
+  <text x="114" y="21.8" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="13" font-weight="500" fill="#82234d">赞助说明</text>
+</svg>

@@ -9,3 +9,5 @@
 | [JSON-java](https://github.com/stleary/JSON-java) | 20250517，仅 JVM 单元测试 | 安卓设备使用系统 org.json，未打包此测试依赖 |
 
 Windows 的 Restore.ps1 和 Android 的 build.py 固定上游版本及校验值。源码归档附带内核的对应源代码，具体构建入口见两个平台的 README。移动端原生启动适配代码为本项目编写，见 android/native/launch.c。
+
+Android 发行版的源码包包含原始 Mihomo 源码、SnakeYAML 源码与额外的离线依赖归档。Go 依赖按原仓库的 go.mod、go.sum 使用 go mod vendor 导出，保留对应的 modules.txt 和上游许可文件，省略只用于 Windows 的四个 wintun.dll。构建脚本校验归档 SHA-256。

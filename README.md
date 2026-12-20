@@ -1,10 +1,10 @@
-# 择线 · Zexian
+# 择线 · Zexian　[![Sponsor · 赞助说明](docs/sponsor.svg)](SUPPORT.md#自愿支持)
 
 **选定地区，自动测延迟、核验出口，优先使用通过检查的低延迟节点。**
 
 Windows 和 Android 各自内置 Mihomo。导入自己的订阅即可使用，无需安装 Clash Verge。项目不提供节点、账号或订阅服务。
 
-[Windows 2.1 下载](https://github.com/309000545-byte/zexian/releases/tag/windows-v2.1.0)　·　[全部版本](https://github.com/309000545-byte/zexian/releases)　·　[安装与配置支持](SUPPORT.md)　·　[提交问题](https://github.com/309000545-byte/zexian/issues/new/choose)　·　[隐私说明](PRIVACY.md)
+[Windows 2.1 下载](https://github.com/309000545-byte/zexian/releases/tag/windows-v2.1.0)　·　[Android 1.0 下载](https://github.com/309000545-byte/zexian/releases/tag/android-v1.0.0)　·　[安装与配置支持](SUPPORT.md)　·　[提交问题](https://github.com/309000545-byte/zexian/issues/new/choose)　·　[隐私说明](PRIVACY.md)
 
 ![Windows 版国内直连界面，数据为演示节点](docs/windows.png)
 
@@ -34,11 +34,18 @@ Windows 和 Android 各自内置 Mihomo。导入自己的订阅即可使用，�
 
 Windows 不安装 TUN 驱动。Android 连接期间，纳入 VPN 的 IPv6 流量默认阻断。手动断开、系统撤销 VPN 或强制终止程序后，系统网络可能恢复直连。请勿将客户端当作始终生效的防火墙。
 
-<img src="docs/android.png" width="300" alt="安卓客户端测速结果，演示节点通过美国出口核验">
+<p>
+  <img src="docs/android.png" width="285" alt="安卓客户端测速结果，演示节点通过美国出口核验">
+  <img src="docs/android-connected.png" width="285" alt="安卓客户端已连接，国内直连和自动优选开启">
+</p>
+
+左图是「仅测速」，右图是「连接并优选」。截图来自 Android 9 模拟器，使用演示订阅。更多信息见[版本记录](CHANGELOG.md)与[安装包校验说明](SECURITY.md)。
 
 ## 参与和支持
 
 软件与源码免费提供。欢迎反馈匿名化的复现步骤。需要一对一安装、应用分流或配置指导，可以[提交服务咨询](https://github.com/309000545-byte/zexian/issues/new?template=support.yml)。提交需求不会产生费用。
+
+想支持测试和维护工作，可以查看[自愿赞助说明](SUPPORT.md#自愿支持)。赞助与一对一服务相互独立。
 
 **公开 Issue 请勿粘贴订阅链接、节点、二维码、付款信息或完整日志。** 维护者不会索取订阅密码。
 
