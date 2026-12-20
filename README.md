@@ -4,7 +4,7 @@
 
 Windows 和 Android 各自内置 Mihomo。导入自己的订阅即可使用，无需安装 Clash Verge。项目不提供节点、账号或订阅服务。
 
-[下载最新版本](https://github.com/309000545-byte/zexian/releases/latest)　·　[安装与配置支持](SUPPORT.md)　·　[提交问题](https://github.com/309000545-byte/zexian/issues/new/choose)　·　[隐私说明](PRIVACY.md)
+[Windows 2.1 下载](https://github.com/309000545-byte/zexian/releases/tag/windows-v2.1.0)　·　[全部版本](https://github.com/309000545-byte/zexian/releases)　·　[安装与配置支持](SUPPORT.md)　·　[提交问题](https://github.com/309000545-byte/zexian/issues/new/choose)　·　[隐私说明](PRIVACY.md)
 
 ![Windows 版国内直连界面，数据为演示节点](docs/windows.png)
 
@@ -44,4 +44,4 @@ Windows 不安装 TUN 驱动。Android 连接期间，纳入 VPN 的 IPv6 流量
 
 ## 许可与上游
 
-本项目按 [GNU GPL 第 3 版](LICENSE) 提供。内置未经修改的 [Mihomo v1.19.35](https://github.com/MetaCubeX/mihomo/tree/v1.19.35)。分流数据来自 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat/tree/65cb85b26572d5d803a17fb86fae9a17c3fa2c92/geo)。[第三方说明](THIRD_PARTY.md) 包含版本、来源和许可证。发布页随附相应源代码。择线独立维护，与上游项目无隶属关系。
+本项目按 [GNU GPL 第 3 版](LICENSE) 提供。Windows 使用 [Mihomo v1.19.35](https://github.com/MetaCubeX/mihomo/tree/v1.19.35) 官方发行包，Android 使用同版本源码的嵌入式构建。分流数据来自 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat/tree/65cb85b26572d5d803a17fb86fae9a17c3fa2c92/geo)。[第三方说明](THIRD_PARTY.md) 包含版本、来源和许可证。发布页随附相应源代码。择线独立维护，与上游项目无隶属关系。

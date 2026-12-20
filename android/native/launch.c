@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later
+/* SPDX-License-Identifier: GPL-3.0-only
  * Keep the Android VPN file descriptor open in the app. The core receives
  * a duplicate on fd 3. No root access, shell, or on-disk subscription.
  */

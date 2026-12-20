@@ -23,14 +23,16 @@
 
 ## 从源码构建
 
-准备 Python 3.11 或更高版本、JDK 21、Android SDK Platform 36、Build Tools 36.0.0 和 NDK r28c（28.2.13676358）。配置 JAVA_HOME 和 ANDROID_SDK_ROOT 后在 android 目录执行。
+准备 Python 3.11 或更高版本、JDK 21、Go 1.26.12、Android SDK Platform 36、Build Tools 36.0.0 和 NDK r28c（28.2.13676358）。配置 JAVA_HOME 和 ANDROID_SDK_ROOT 后在 android 目录执行。确保 Go 可从 PATH 调用。
 
 ```sh
 python tests/test.py
 python build.py
 ```
 
-未指定密钥时输出未签名 APK。可用 `--abi arm64-v8a` 只打包一个架构。脚本会下载并校验指定版本的 Mihomo 和 SnakeYAML，已在 deps 下有对应文件时直接校验复用。单元测试另需 JSON-java，仅用于模拟系统 org.json。
+未指定密钥时输出未签名 APK。可用 `--abi arm64-v8a` 只打包一个架构。脚本会下载并校验指定版本的 Mihomo 源码和 SnakeYAML，已在 deps 下有对应文件时直接校验复用。Go 会按 go.mod 和 go.sum 下载所需模块。单元测试另需 JSON-java，仅用于模拟系统 org.json。
+
+Android 采用上游源码内置的构建标签 `with_gvisor,cmfa`，见 nativecore.py。应用通过 VpnService 配置应用范围和路由，向内核传入文件描述符 3。通用 Android 命令行内核会尝试读取受限的系统应用清单，不能直接替换这里的嵌入式构建。
 
 使用自行保管的 PKCS12 签名密钥，通过进程环境变量 ZX_KEY_PASS 提供口令，密钥与证书库使用同一口令。不要把密钥、口令或本机数据提交到仓库。
 

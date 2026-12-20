@@ -1,14 +1,11 @@
 """Build Zexian with JDK 21 and the official Android SDK. No Android Studio required."""
-import argparse, os, sys, subprocess, shutil, zipfile, gzip, hashlib, tempfile, urllib.request
+import argparse, os, sys, subprocess, shutil, zipfile, hashlib, tempfile, urllib.request
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import nativecore
 root=Path(__file__).resolve().parent
 os.chdir(root)
 triples={'arm64-v8a':'aarch64-linux-android26','armeabi-v7a':'armv7a-linux-androideabi26','x86_64':'x86_64-linux-android26'}
-artifacts={
- 'arm64-v8a':('arm64-v8','e4392f29e9f9858772570c5bac5e5e21d64e8cd7794759c2fdffad17a3201824'),
- 'x86_64':('amd64','b1ebbd021eef483d04395cd51178ac2e875f31aeabb6325fbcc9bed852f21692'),
- 'armeabi-v7a':('armv7','d11dd4bca33ef7e4c1d09a990e2c03a3f0105300946c73bb7fc840c35d89e08f')
-}
 yaml_sha='e6682acf1ace77508ef13649cbf4f8d09d2cf5457bdb61d25ffb6ac0233d78dd'
 def hashof(f):
     with open(f,'rb') as src:return hashlib.file_digest(src,'sha256').hexdigest()
@@ -45,10 +42,7 @@ def main():
     if not (jar.exists() and clang.exists() and (bt/'lib/d8.jar').exists()):raise SystemExit('Install Android platform 36, Build Tools 36.0.0 and NDK r28c.')
     abis=list(triples) if opt.abi=='all' else [opt.abi]
     yaml=fetch('https://repo.maven.apache.org/maven2/org/yaml/snakeyaml/2.5/snakeyaml-2.5.jar',opt.cache,yaml_sha)
-    libs={}
-    for abi in abis:
-        cpu,sha=artifacts[abi]
-        libs[abi]=fetch('https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-android-'+cpu+'-v1.19.35.gz',opt.cache,sha)
+    libs=nativecore.prepare(abis,opt.cache,clang,root/'build'/'native')
     for name,sha in [('geosite','0b8c7c4d9773471991dd65737fdb16f3bf1baf2512c8b764d4c235318f01b7c6'),('geoip','aa4ca144d92cb78fe57d5dec51a18968e09513cbd56e525cb994808ab272eab7')]:
         if hashof(Path('assets')/(name+'.mrs'))!=sha:raise SystemExit('Rule data checksum mismatch')
     dest=opt.output.absolute()
@@ -84,7 +78,7 @@ def main():
                     '-Wall','-Wextra','-Werror','-fvisibility=hidden','-Wl,-z,max-page-size=16384,-z,relro,-z,now',
                     '-Wl,--no-undefined','-Wl,-soname,libzxlaunch.so','-shared','-s','native/launch.c','-o',shared)
                 out.write(shared,'lib/'+abi+'/libzxlaunch.so')
-                with gzip.open(libs[abi],'rb') as src,out.open('lib/'+abi+'/libmihomo.so','w') as elf:shutil.copyfileobj(src,elf,1024*1024)
+                out.write(libs[abi],'lib/'+abi+'/libmihomo.so')
         execute(tool(bt,'zipalign'),'-P','16','-f','4',stage/'raw.apk',stage/'aligned.apk')
         if opt.key:
             sign=bt/'lib/apksigner.jar'

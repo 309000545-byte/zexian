@@ -2,7 +2,7 @@
 
 | 组件 | 版本与来源 | 许可或使用范围 |
 | --- | --- | --- |
-| [Mihomo](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35) | 1.19.35，用作独立进程。Windows compatible 和 Android 发行二进制未经修改 | [GPL v3](windows/lib/Mihomo.LICENSE.txt)，[对应上游源码](https://github.com/MetaCubeX/mihomo/tree/v1.19.35) |
+| [Mihomo](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35) | 1.19.35，用作独立进程。Windows 使用 compatible 发行二进制，Android 通过上游 with_gvisor 和 cmfa 标签从源码编译 | [GPL v3](windows/lib/Mihomo.LICENSE.txt)，[对应上游源码](https://github.com/MetaCubeX/mihomo/tree/v1.19.35) |
 | [meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat/tree/65cb85b26572d5d803a17fb86fae9a17c3fa2c92/geo) | 仅使用 CN 域名和 IP 规则，见[文件摘要](windows/lib/ROUTING.md) | 上游采用 GPL v3，文本版本随附于 windows/lib |
 | [YamlDotNet](https://www.nuget.org/packages/YamlDotNet/16.3.0) | 16.3.0，Windows 使用 net47 | [MIT](windows/lib/YamlDotNet.LICENSE.txt) |
 | [SnakeYAML](https://central.sonatype.com/artifact/org.yaml/snakeyaml/2.5) | 2.5，Android 使用安全构造器和结构限制 | [Apache 2.0](android/assets/Apache-2.0.txt) |

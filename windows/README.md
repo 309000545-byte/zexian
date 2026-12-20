@@ -47,6 +47,6 @@ Windows x64 桌面代理工具。主程序使用 WPF / .NET Framework 4.8，发�
 
 ## 第三方组件
 
-- 自带内核为 [MetaCubeX / Mihomo v1.19.35 官方发行](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35) 的未修改 windows-amd64-compatible 版本。以单独的子进程运行。GPL v3 许可文本在 lib\Mihomo.LICENSE.txt。正式发布的完整源码包中，正式发布的完整源码包中，对应上游源代码归档在 upstream\mihomo-v1.19.35-source.zip，原始仓库与构建说明见 [固定版本源码](https://github.com/MetaCubeX/mihomo/tree/v1.19.35)。
+- 自带内核为 [MetaCubeX / Mihomo v1.19.35 官方发行](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35) 的未修改 windows-amd64-compatible 版本。以单独的子进程运行。GPL v3 许可文本在 lib\Mihomo.LICENSE.txt。正式发布的完整源码包中，对应上游源代码归档在 upstream\mihomo-v1.19.35-source.zip，原始仓库与构建说明见 [固定版本源码](https://github.com/MetaCubeX/mihomo/tree/v1.19.35)。
 - 官方 ZIP 的 SHA-256 为 ef7dd4dfd66a3c0f89325b6a69a946ca0962f5419c2e35df70d64647cde5dc6a。解压后的核心 EXE 为 c9fd94ddd922bbf0151d046f3b3db4f4be02da9f8bfc32cf288acde0cd507f27。构建时校验归档，启动代理进程前校验核心文件。
 - [YamlDotNet 16.3.0](https://www.nuget.org/packages/YamlDotNet/16.3.0) 使用 net47 程序集，MIT 许可文本在 lib\YamlDotNet.LICENSE.txt。两个第三方许可都随 EXE 内嵌。
